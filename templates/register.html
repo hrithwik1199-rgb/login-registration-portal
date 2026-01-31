@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='hacker.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='register.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2 class="page-title" data-terminal>REGISTER</h2>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <!-- EMAIL -->
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <!-- PASSWORD -->
+        <label>Password</label>
+        <div class="password-wrapper">
+            <input type="password" id="password" name="password" required>
+
+            <!-- SAME eye as LOGIN (NO strike by default) -->
+            <button type="button" class="toggle-password" data-target="password">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"
+                          stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="3"
+                            stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <label>Confirm Password</label>
+        <div class="password-wrapper">
+            <input type="password" id="confirm_password" required>
+
+            <!-- SAME eye as LOGIN -->
+            <button type="button" class="toggle-password" data-target="confirm_password">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"
+                          stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="12" r="3"
+                            stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- PASSWORD RULES -->
+        <p class="rules-title">Your password must contain:</p>
+        <ul class="rules">
+            <li id="rule-length">At least 8 characters</li>
+            <li id="rule-lower">Lowercase letters (a–z)</li>
+            <li id="rule-upper">Uppercase letters (A–Z)</li>
+            <li id="rule-number">Numbers (0–9)</li>
+            <li id="rule-special">Special characters (!@#$%^&*)</li>
+            <li id="rule-match">Passwords must match</li>
+        </ul>
+
+        <button type="submit" id="submitBtn" disabled>REGISTER</button>
+
+        <div class="auth-links">
+            <a href="{{ url_for('login') }}">Back to Login</a>
+        </div>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='register.js') }}"></script>
+
+<script src="{{ url_for('static', filename='matrix.js') }}"></script>
+<script src="{{ url_for('static', filename='terminal.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='hacker.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h2 class="page-title" data-terminal>LOGIN</h2>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <!-- CSRF -->
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+
+        <!-- PASSWORD WITH EYE TOGGLE -->
+        <div class="password-wrapper">
+            <input
+                type="password"
+                name="password"
+                id="password"
+                required
+                autocomplete="current-password"
+            >
+
+            <button
+                type="button"
+                class="toggle-password"
+                aria-label="Toggle password visibility"
+                onclick="togglePassword()"
+            >
+                <!-- Eye (hidden) -->
+                <svg id="eye-open" xmlns="http://www.w3.org/2000/svg" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M2.458 12C3.732 7.943 7.523 5 12 5
+                             c4.478 0 8.268 2.943 9.542 7
+                             -1.274 4.057-5.064 7-9.542 7
+                             -4.477 0-8.268-2.943-9.542-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+
+                <!-- Eye with slash (visible) -->
+                <svg id="eye-closed" xmlns="http://www.w3.org/2000/svg" fill="none"
+                     viewBox="0 0 24 24" stroke="currentColor"
+                     style="display:none;">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M3 3l18 18"/>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M10.585 10.585A2 2 0 0012 14
+                             a2 2 0 001.415-.585"/>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M9.88 4.24A9.956 9.956 0 0112 4
+                             c4.478 0 8.268 2.943 9.542 7
+                             a9.969 9.969 0 01-4.132 5.411"/>
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M6.1 6.1A9.969 9.969 0 002.458 12
+                             c1.274 4.057 5.064 7 9.542 7
+                             a9.956 9.956 0 004.132-.9"/>
+                </svg>
+            </button>
+        </div>
+
+        <label>Solve: {{ captcha }}</label>
+        <input type="text" name="captcha" required>
+
+        <button type="submit">LOGIN</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const pwd = document.getElementById("password");
+    const eyeOpen = document.getElementById("eye-open");
+    const eyeClosed = document.getElementById("eye-closed");
+
+    if (pwd.type === "password") {
+        pwd.type = "text";
+        eyeOpen.style.display = "none";
+        eyeClosed.style.display = "block";
+    } else {
+        pwd.type = "password";
+        eyeOpen.style.display = "block";
+        eyeClosed.style.display = "none";
+    }
+}
+</script>
+
+
+<script src="{{ url_for('static', filename='matrix.js') }}"></script>
+<script src="{{ url_for('static', filename='terminal.js') }}"></script>
+
+</body>
+</html>

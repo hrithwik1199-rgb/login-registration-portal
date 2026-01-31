@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='hacker.css') }}">
+
+    <style>
+        body {
+            padding: 40px 60px;
+            display: block;
+        }
+
+        /* ================= TOP BAR ================= */
+
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .user-panel {
+            text-align: right;
+        }
+
+        .user-panel p {
+            margin: 0 0 6px 0;
+            font-size: 13px;
+            color: var(--neon-green);
+        }
+
+        .logout-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            border: 1px solid var(--neon-green);
+            border-radius: 4px;
+            color: var(--neon-green);
+            text-decoration: none;
+        }
+
+        .logout-btn:hover {
+            background: rgba(0, 255, 156, 0.12);
+        }
+
+        /* ================= HEADING ================= */
+
+        .main-heading {
+            text-align: center;
+            margin: 40px 0 60px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-heading h1 {
+            font-size: 44px;
+            color: var(--heading-green);
+            letter-spacing: 2px;
+        }
+
+        /* ================= GRID ================= */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 42px;
+            max-width: 1500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ================= CARDS ================= */
+
+        .card {
+            background: rgba(5, 10, 8, 0.96);
+            border: 1px solid var(--border-green);
+            border-radius: 12px;
+            padding: 26px;
+            box-shadow: 0 0 18px rgba(0, 255, 156, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow:
+                0 0 30px rgba(0, 255, 156, 0.35),
+                0 0 70px rgba(0, 255, 156, 0.15);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            margin-bottom: 14px;
+            color: var(--heading-green);
+            font-size: 18px;
+        }
+
+        .card p,
+        .card li {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .card ul {
+            padding-left: 18px;
+        }
+
+        .card img {
+            width: 100%;
+            margin-top: 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(0,255,156,0.25);
+        }
+
+        /* ================= LINKS ================= */
+
+        .card a {
+            color: violet;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        .card a:visited {
+            color: red;
+        }
+
+        /* ================= TIPS ================= */
+
+        .tip {
+            background: rgba(0, 255, 156, 0.08);
+            border-left: 4px solid var(--neon-green);
+            padding: 10px 14px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .card h4 {
+    margin-top: 18px;
+    margin-bottom: 6px;
+    color: var(--heading-green);
+    font-size: 15px;
+    border-bottom: 1px solid rgba(0,255,156,0.25);
+    padding-bottom: 4px;
+}
+
+.mapping-block {
+    margin-bottom: 14px;
+    padding-left: 10px;
+    border-left: 3px solid var(--neon-green);
+}
+
+.mapping-block p {
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= MATRIX BACKGROUND ================= -->
+<canvas id="matrix"></canvas>
+
+<!-- ================= TOP RIGHT USER PANEL ================= -->
+
+<div class="top-bar">
+    <div class="user-panel">
+        <p>Logged in as: <strong>{{ user }}</strong></p>
+        <a class="logout-btn" href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- ================= MAIN HEADING ================= -->
+
+<div class="main-heading">
+    <h1 data-terminal>Welcome to Dashboard</h1>
+</div>
+
+<!-- ================= CONTENT ================= -->
+
+<div class="grid">
+
+    <!-- CYBERSECURITY -->
+    <div class="card">
+        <h3>What is Cybersecurity?</h3>
+        <p>Protecting systems, networks, applications, and data from digital attacks.</p>
+
+        <p>
+            <a href="https://www.cisa.gov/cybersecurity" target="_blank">CISA Overview</a><br>
+            <a href="https://www.ibm.com/topics/cybersecurity" target="_blank">IBM Cybersecurity</a><br>
+            <a href="https://www.cloudflare.com/learning/security/what-is-cybersecurity/" target="_blank">Cloudflare Guide</a>
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b" alt="Cybersecurity">
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="card">
+        <h3>Categories of Cybersecurity</h3>
+        <ul>
+            <li>Network Security</li>
+            <li>Application Security</li>
+            <li>Information Security</li>
+            <li>Cloud Security</li>
+            <li>Operational Security</li>
+        </ul>
+
+        <p>
+            <a href="https://www.cisco.com/c/en/us/products/security/what-is-cybersecurity.html" target="_blank">Cisco Security</a><br>
+            <a href="https://www.kaspersky.com/resource-center/definitions/what-is-cyber-security" target="_blank">Kaspersky Guide</a>
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1510511459019-5dda7724fd87" alt="Security categories">
+    </div>
+
+    <!-- BUG BOUNTY -->
+    <div class="card">
+        <h3>Bug Bounty Programs</h3>
+        <p>Legally finding and reporting vulnerabilities for rewards.</p>
+
+        <p>
+            <a href="https://www.hackerone.com/for-hackers" target="_blank">HackerOne</a><br>
+            <a href="https://www.bugcrowd.com/bug-bounty-list/" target="_blank">Bugcrowd</a><br>
+            <a href="https://www.intigriti.com/researcher" target="_blank">Intigriti</a>
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1607799279861-4dd421887fb3" alt="Bug bounty">
+    </div>
+
+    <!-- OWASP -->
+    <div class="card">
+        <h3>OWASP Top 10</h3>
+        <p>Most critical web application security risks.</p>
+
+        <p>
+            <a href="https://owasp.org/www-project-top-ten/" target="_blank">Official OWASP</a><br>
+            <a href="https://portswigger.net/web-security/owasp-top-10" target="_blank">PortSwigger Guide</a>
+        </p>
+
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475" alt="OWASP">
+    </div>
+
+    <!-- COMMON CYBER ATTACKS (UPDATED) -->
+    <div class="card">
+        <h3>Common Cyber Attacks</h3>
+        <ul>
+            <li><a href="https://owasp.org/www-community/attacks/SQL_Injection" target="_blank">SQL Injection</a></li>
+            <li><a href="https://owasp.org/www-community/attacks/xss/" target="_blank">Cross-Site Scripting (XSS)</a></li>
+            <li><a href="https://www.cloudflare.com/learning/phishing/what-is-phishing/" target="_blank">Phishing</a></li>
+            <li><a href="https://owasp.org/www-community/attacks/Brute_force_attack" target="_blank">Brute Force Attacks</a></li>
+            <li><a href="https://owasp.org/www-community/attacks/CSRF" target="_blank">CSRF</a></li>
+            <li><a href="https://www.kaspersky.com/resource-center/definitions/ransomware" target="_blank">Ransomware</a></li>
+            <li><a href="https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/" target="_blank">DDoS Attacks</a></li>
+            <li><a href="https://owasp.org/www-community/attacks/Security_Misconfiguration" target="_blank">Security Misconfiguration</a></li>
+        </ul>
+    </div>
+
+    <!-- SECURITY TIPS -->
+    <div class="card">
+        <h3>Security Best Practices</h3>
+        <div class="tip">Use unique passwords</div>
+        <div class="tip">Enable multi-factor authentication</div>
+        <div class="tip">Avoid password reuse</div>
+        <div class="tip">Log out from shared devices</div>
+        <div class="tip">Keep software updated</div>
+        <div class="tip">Monitor login activity</div>
+        <div class="tip">Review access permissions regularly</div>
+    </div>
+
+    <div class="card">
+    <h3>Security Controls Implemented</h3>
+
+    <h4>Authentication & Access Control</h4>
+    <ul>
+        <li>Password strength enforcement (length & complexity)</li>
+        <li>Password breach detection (Have I Been Pwned API)</li>
+        <li>Email OTP verification with expiry & retry limits</li>
+        <li>Account lockout with progressive delay stages</li>
+        <li>One-time security token for emergency account lock</li>
+    </ul>
+
+    <h4>Session & State Security</h4>
+    <ul>
+        <li>Session idle timeout with client-side warning</li>
+        <li>Forced logout after inactivity</li>
+        <li>Hard no-cache headers on OTP & reset pages</li>
+    </ul>
+
+    <h4>Request & Bot Protection</h4>
+    <ul>
+        <li>CSRF protection using Flask-WTF tokens</li>
+        <li>Global & route-level rate limiting (Flask-Limiter)</li>
+        <li>CAPTCHA validation to block automated bots</li>
+    </ul>
+
+    <h4>Data & Workflow Integrity</h4>
+    <ul>
+        <li>Atomic OTP consumption to prevent replay attacks</li>
+        <li>Generic error messages to prevent user enumeration</li>
+        <li>Hashed passwords using Werkzeug (no plaintext storage)</li>
+        <li>Email alerts on sensitive security events</li>
+    </ul>
+</div>
+
+<div class="card">
+    <h3>Attack → Defense Mapping</h3>
+
+    <div class="mapping-block">
+        <strong>Brute-force login attempts</strong>
+        <p>→ Rate limiting + staged account lockout</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>Credential stuffing</strong>
+        <p>→ Password breach check (HIBP) + account lockout</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>CSRF attacks</strong>
+        <p>→ CSRF tokens validated on every POST request</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>OTP brute force</strong>
+        <p>→ Retry limits + OTP expiry + resend cooldown</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>OTP replay attacks</strong>
+        <p>→ Atomic OTP removal after successful use</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>Session hijacking</strong>
+        <p>→ Idle timeout + forced logout + no-cache headers</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>User enumeration</strong>
+        <p>→ Generic responses for login & password reset</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>Account takeover after password reset</strong>
+        <p>→ One-time lock link with expiring security token</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>Bot-driven abuse</strong>
+        <p>→ CAPTCHA + global & route-level rate limiting</p>
+    </div>
+
+    <div class="mapping-block">
+        <strong>Credential reuse attacks</strong>
+        <p>→ Password policy enforcement + breach detection</p>
+    </div>
+</div>
+
+</div>
+
+<!-- ================= SESSION WARNING ================= -->
+
+<div id="session-warning" style="
+    display:none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #fff3cd;
+    color: #664d03;
+    padding: 12px 16px;
+    border: 1px solid #ffecb5;
+    border-radius: 6px;
+    font-weight: bold;
+    z-index: 9999;
+">
+    Your session will expire soon due to inactivity.
+</div>
+
+<script src="{{ url_for('static', filename='matrix.js') }}"></script>
+<script src="{{ url_for('static', filename='terminal.js') }}"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const SESSION_TIMEOUT = {{ session_timeout }};
+    const WARNING_TIME = {{ warning_time }};
+
+    let lastActivity = Date.now();
+    const warningPopup = document.getElementById("session-warning");
+
+    ["click", "keydown", "mousemove", "scroll"].forEach(evt => {
+        document.addEventListener(evt, () => {
+            lastActivity = Date.now();
+            warningPopup.style.display = "none";
+        });
+    });
+
+    setInterval(() => {
+        const idleSeconds = (Date.now() - lastActivity) / 1000;
+
+        if (idleSeconds >= SESSION_TIMEOUT - WARNING_TIME &&
+            idleSeconds < SESSION_TIMEOUT) {
+            warningPopup.style.display = "block";
+        }
+
+        if (idleSeconds >= SESSION_TIMEOUT) {
+            window.location.href = "{{ url_for('login') }}";
+        }
+    }, 1000);
+});
+</script>
+
+</body>
+</html>

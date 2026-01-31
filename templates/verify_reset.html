@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Reset OTP</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='hacker.css') }}">
+
+    <!-- Prevent caching -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+</head>
+<body>
+
+<div class="container">
+
+    <h2 class="page-title" data-terminal>VERIFY RESET OTP</h2>
+
+    <!-- ✅ FLASH MESSAGES ONLY -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>Enter OTP</label>
+        <input type="text" id="otp-input" name="otp" required>
+
+        <button type="submit" id="verify-btn">VERIFY</button>
+    </form>
+
+    <p>⏱ OTP expires in: <span id="otp-timer">{{ otp_remaining | default(0) }}</span> seconds</p>
+    <p>⏱ Resend available in: <span id="resend-timer">{{ resend_remaining | default(0) }}</span> seconds</p>
+
+    <form method="GET" action="{{ url_for('resend_reset_otp') }}">
+        <button type="submit" id="resend-btn" disabled>RESEND OTP</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="{{ url_for('login') }}">Back to Login</a>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    let otpTime = Number({{ otp_remaining | default(0) | int }});
+    let resendTime = Number({{ resend_remaining | default(0) | int }});
+
+    const otpSpan = document.getElementById("otp-timer");
+    const resendSpan = document.getElementById("resend-timer");
+    const verifyBtn = document.getElementById("verify-btn");
+    const resendBtn = document.getElementById("resend-btn");
+    const otpInput = document.getElementById("otp-input");
+
+    if (otpTime <= 0) {
+        verifyBtn.disabled = true;
+        otpInput.disabled = true;
+    }
+
+    const timer = setInterval(() => {
+
+        if (otpTime > 0) {
+            otpTime--;
+            otpSpan.textContent = otpTime;
+        }
+
+        if (otpTime === 0) {
+            verifyBtn.disabled = true;
+            otpInput.disabled = true;
+        }
+
+        if (resendTime > 0) {
+            resendTime--;
+            resendSpan.textContent = resendTime;
+        }
+
+        if (resendTime === 0) {
+            resendBtn.disabled = false;
+        }
+
+        if (otpTime === 0 && resendTime === 0) {
+            clearInterval(timer);
+        }
+
+    }, 1000);
+});
+</script>
+<script src="{{ url_for('static', filename='matrix.js') }}"></script>
+<script src="{{ url_for('static', filename='terminal.js') }}"></script>
+
+</body>
+</html>

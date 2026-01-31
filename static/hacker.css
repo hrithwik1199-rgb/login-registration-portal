@@ -1,0 +1,299 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap");
+
+:root {
+    --bg-black: #050a08;
+    --bg-green: #0f3d2e;
+
+    --neon-green: #00ff9c;
+    --heading-green: #6fffd1;
+    --dark-green: #0aff6c;
+    --error-red: #ff4d4d;
+
+    --border-green: rgba(0, 255, 156, 0.4);
+}
+
+/* ================= GLOBAL RESET ================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 🔒 REMOVE STRAY CARET EVERYWHERE */
+html,
+body,
+.container {
+    caret-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "JetBrains Mono", monospace;
+    background: radial-gradient(circle at top, #0f3d2e 0%, #050a08 65%);
+    color: var(--neon-green);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================= CONTAINER ================= */
+
+.container {
+    width: 420px;
+    background: rgba(5, 10, 8, 0.95);
+    border: 1px solid var(--border-green);
+    border-radius: 8px;
+    padding: 32px 32px 28px;
+    box-shadow: 0 0 25px rgba(0, 255, 156, 0.15);
+}
+
+/* ================= HEADINGS ================= */
+
+.page-title {
+    margin: 0 0 26px 0; /* 🔑 prevents overlap */
+    text-align: center;
+
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--heading-green);
+}
+
+/* ================= LABELS ================= */
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ================= INPUTS ================= */
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    height: 42px; /* 🔑 LOCK HEIGHT */
+    padding: 8px 10px;
+
+    background: transparent;
+    border: 1px solid var(--border-green);
+    border-radius: 4px;
+
+    color: var(--neon-green);
+    font-family: inherit;
+    font-size: 14px;
+
+    margin-bottom: 16px;
+
+    caret-color: var(--neon-green); /* caret only here */
+}
+
+input::placeholder {
+    color: rgba(0, 255, 156, 0.4);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--neon-green);
+    box-shadow: 0 0 8px rgba(0, 255, 156, 0.35);
+}
+
+/* ================= PASSWORD FIELD ================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+    height: 42px; /* 🔒 stops expansion */
+    margin-bottom: 16px;
+}
+
+.password-wrapper input {
+    height: 100%;
+    padding-right: 48px; /* space for eye */
+    margin-bottom: 0;
+}
+
+/* ================= EYE TOGGLE (FINAL FIX) ================= */
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 28px;
+    height: 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    color: var(--neon-green);
+    cursor: pointer;
+
+    outline: none;
+    box-shadow: none;
+
+    overflow: hidden; /* 🔑 no clipping */
+}
+
+.toggle-password:hover,
+.toggle-password:focus,
+.toggle-password:active {
+    background: none;
+    outline: none;
+    box-shadow: none;
+}
+
+/* 🔒 FORCE SVG CONSISTENCY */
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+
+    display: block;
+    pointer-events: none;
+}
+
+/* ================= BUTTONS ================= */
+
+button,
+input[type="submit"] {
+    width: 100%;
+    padding: 10px;
+
+    background: transparent;
+    border: 1px solid var(--neon-green);
+    border-radius: 4px;
+
+    color: var(--neon-green);
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover {
+    background: rgba(0, 255, 156, 0.1);
+}
+
+button:disabled,
+input[type="submit"]:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ================= FLASH MESSAGES ================= */
+
+.flash {
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    font-size: 13px;
+}
+
+.flash.success {
+    border: 1px solid var(--neon-green);
+    background: rgba(0, 255, 156, 0.1);
+}
+
+.flash.error {
+    border: 1px solid var(--error-red);
+    color: var(--error-red);
+    background: rgba(255, 77, 77, 0.08);
+}
+
+/* ================= AUTH LINKS ================= */
+
+.auth-links {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.auth-links a {
+    margin: 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dark-green);
+    text-decoration: none;
+}
+
+.auth-links a:hover {
+    text-decoration: underline;
+}
+
+/* ================= AUTOFILL FIX ================= */
+
+input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px rgba(5, 10, 8, 0.95) inset !important;
+    -webkit-text-fill-color: var(--neon-green) !important;
+}
+
+/* Disable caret everywhere */
+* {
+    caret-color: transparent;
+}
+
+/* Enable caret only for inputs */
+input,
+textarea,
+select {
+    caret-color: auto;
+}
+
+/* Disable text selection globally */
+body {
+    user-select: none;
+}
+
+/* Enable text selection in form fields */
+input,
+textarea {
+    user-select: text;
+}
+
+/* ================= TERMINAL CURSOR ================= */
+
+.terminal-cursor {
+    display: inline-block;
+    margin-left: 4px;
+    color: var(--neon-green);
+    animation: cursorBlink 1s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* ================= MATRIX BACKGROUND (FIXED) ================= */
+
+#matrix {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: 0.32;
+    pointer-events: none;
+}
+
+/* Keep login box above matrix */
+.container {
+    position: relative;
+    z-index: 2;
+}
+
+
+

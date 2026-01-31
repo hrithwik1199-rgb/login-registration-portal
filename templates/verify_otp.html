@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Verification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='hacker.css') }}">
+
+    <!-- 🔒 Prevent caching -->
+    <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <style>
+        .flash {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: opacity 1s ease;
+        }
+
+        .flash.error {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+
+        .flash.success {
+            background-color: #e6fffa;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+
+        button[disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="page-title" data-terminal>Email Verification</h1>
+
+    <!-- ✅ SERVER FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash server-flash {{ category }}">
+            {{ message }}
+        </div>
+      {% endfor %}
+    {% endwith %}
+
+    <!-- ✅ CLIENT-SIDE OTP EXPIRY POPUP -->
+    <div id="js-expiry-popup" class="flash error" style="display:none; opacity:1;">
+        OTP expired. Please resend OTP.
+    </div>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input
+            type="text"
+            id="otp-input"
+            name="otp"
+            placeholder="Enter OTP"
+            required
+        >
+        <button type="submit" id="verify-btn">Verify OTP</button>
+    </form>
+
+    <p>⏱ OTP expires in: <span id="otp-timer">{{ otp_remaining | default(0) }}</span> seconds</p>
+    <p>⏱ Resend OTP in: <span id="resend-timer">{{ resend_remaining | default(0) }}</span> seconds</p>
+
+    <form method="GET" action="{{ url_for('resend_verification') }}">
+        <button type="submit" id="resend-btn" disabled>Resend OTP</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="{{ url_for('login') }}">Back to Login</a>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    let otpTime = Number({{ otp_remaining | default(0) | int }});
+    let resendTime = Number({{ resend_remaining | default(0) | int }});
+
+    /* 🔐 otp_locked is OPTIONAL */
+    let otpLocked = {{ otp_locked | default(false) | tojson }};
+
+    const otpSpan = document.getElementById("otp-timer");
+    const resendSpan = document.getElementById("resend-timer");
+    const otpInput = document.getElementById("otp-input");
+    const verifyBtn = document.getElementById("verify-btn");
+    const resendBtn = document.getElementById("resend-btn");
+    const expiryPopup = document.getElementById("js-expiry-popup");
+
+    if (otpLocked) {
+        otpInput.disabled = true;
+        verifyBtn.disabled = true;
+        resendBtn.disabled = false;
+        return;
+    }
+
+    const timer = setInterval(() => {
+
+        if (otpTime > 0) {
+            otpTime--;
+            otpSpan.textContent = otpTime;
+        }
+
+        if (otpTime === 0) {
+            otpInput.disabled = true;
+            verifyBtn.disabled = true;
+
+            if (expiryPopup.style.display === "none") {
+                expiryPopup.style.display = "block";
+                expiryPopup.style.opacity = "1";
+                setTimeout(() => expiryPopup.style.opacity = "0", 5000);
+            }
+        }
+
+        if (resendTime > 0) {
+            resendTime--;
+            resendSpan.textContent = resendTime;
+        }
+
+        if (resendTime === 0) {
+            resendBtn.disabled = false;
+        }
+
+        if (otpTime === 0 && resendTime === 0) {
+            clearInterval(timer);
+        }
+
+    }, 1000);
+
+    document.querySelectorAll(".server-flash").forEach(msg => {
+        setTimeout(() => msg.style.opacity = "0", 5000);
+    });
+});
+</script>
+
+<script src="{{ url_for('static', filename='matrix.js') }}"></script>
+<script src="{{ url_for('static', filename='terminal.js') }}"></script>
+
+</body>
+</html>

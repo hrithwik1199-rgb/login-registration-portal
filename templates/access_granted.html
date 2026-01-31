@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Access Granted</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='hacker.css') }}">
+
+    <style>
+        /* Center message INSIDE the same login box */
+        .access-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 260px;
+        }
+
+        .access-text {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--neon-green);
+            text-shadow: 0 0 12px rgba(0, 255, 156, 0.6);
+            font-family: "JetBrains Mono", monospace;
+        }
+
+        .cursor {
+            display: inline-block;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="access-container">
+        <div class="access-text">
+            <span id="text"></span><span class="cursor">█</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const message = "ACCESS GRANTED";
+let i = 0;
+const speed = 80;
+
+function typeText() {
+    if (i < message.length) {
+        document.getElementById("text").textContent += message.charAt(i);
+        i++;
+        setTimeout(typeText, speed);
+    } else {
+        setTimeout(() => {
+            window.location.href = "{{ url_for('dashboard') }}";
+        }, 800);
+    }
+}
+
+document.addEventListener("DOMContentLoaded", typeText);
+</script>
+
+</body>
+</html>
